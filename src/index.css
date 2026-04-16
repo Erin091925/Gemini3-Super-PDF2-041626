@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-coral-500: #ff7f50;
+  --color-accent: #2563eb;
+  --color-sidebar-bg: #ffffff;
+  --color-header-bg: #ffffff;
+  --color-bg-main: #f8fafc;
+  --color-text-main: #1e293b;
+  --color-text-muted: #64748b;
+  --color-border-main: #e2e8f0;
+  --color-card-bg: #ffffff;
+  --color-success: #10b981;
+
+  /* Pantone Colors */
+  --color-pantone-classic-blue: #0f4c81;
+  --color-pantone-living-coral: #ff6f61;
+  --color-pantone-ultra-violet: #5f4b8b;
+  --color-pantone-emerald: #009473;
+  --color-pantone-radiant-orchid: #b163a3;
+  --color-pantone-tangerine-tango: #dd4124;
+  --color-pantone-marsala: #955251;
+  --color-pantone-serenity: #92a8d1;
+  --color-pantone-rose-quartz: #f7cac9;
+  --color-pantone-illuminating: #f5df4d;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-main antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-main rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted/30;
+  }
+}
+
+.markdown-body {
+  @apply text-sm leading-relaxed;
+}
+
+.markdown-body h1 { @apply text-2xl font-bold mb-4 mt-6; }
+.markdown-body h2 { @apply text-xl font-bold mb-3 mt-5; }
+.markdown-body h3 { @apply text-lg font-bold mb-2 mt-4; }
+.markdown-body p { @apply mb-4; }
+.markdown-body table { @apply w-full border-collapse mb-4 text-xs; }
+.markdown-body th { @apply bg-slate-50 text-left p-2 border border-slate-200 font-semibold; }
+.markdown-body td { @apply p-2 border border-slate-200; }
+.markdown-body ul { @apply list-disc pl-5 mb-4; }
+.markdown-body ol { @apply list-decimal pl-5 mb-4; }
+
+@keyframes pulse-success {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.animate-pulse-success {
+  animation: pulse-success 2s infinite;
+}
